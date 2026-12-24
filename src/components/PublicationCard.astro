@@ -22,7 +22,7 @@ const resources = [
 ---
 
 <article class="border-b border-slate-100 py-5 first:pt-0 last:border-0">
-  <h2 class="text-base font-semibold text-slate-900">
+  <h2 class="text-lg font-semibold text-slate-900">
     {
       link ? (
         <a
@@ -40,7 +40,7 @@ const resources = [
   </h2>
   {
     authors.length > 0 && (
-      <p class="mt-1 text-sm text-slate-700">
+      <p class="mt-1 text-base text-slate-700">
         {authors.map((author, i) => (
           <>
             {author.self ? <strong class="font-semibold text-slate-900">{author.name}</strong> : author.name}

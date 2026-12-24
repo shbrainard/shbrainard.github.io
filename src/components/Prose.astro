@@ -7,6 +7,6 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div class:list={['prose prose-sm prose-slate max-w-none prose-a:text-blue-700 prose-a:underline-offset-2', className]}>
+<div class:list={['prose prose-slate max-w-none prose-a:text-blue-700 prose-a:underline-offset-2', className]}>
   <slot />
 </div>
