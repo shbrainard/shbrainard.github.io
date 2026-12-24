@@ -1,42 +1,47 @@
 {
   "10.3389/fpls.2021.690031": {
-    "paperurl": "/files/publications/2021FIPS.pdf",
-    "code": "https://dataverse.harvard.edu/dataverse/carrot-market-class",
-    "github": "https://github.com/shbrainard/carrot-phenotyping"
+    "title": "A digital image-based phenotyping platform for analyzing root shape attributes in carrot",
+    "pdf": "/files/publications/2021FIPS.pdf",
+    "data": "https://dataverse.harvard.edu/dataverse/carrot-market-class",
+    "code": "https://github.com/shbrainard/carrot-phenotyping"
   },
   "10.1007/s00122-021-03988-8": {
-    "paperurl": "/files/publications/2022TAAG.pdf",
-    "code": "https://dataverse.harvard.edu/dataverse/usda-npgs-carrot-collection"
+    "pdf": "/files/publications/2022TAAG.pdf",
+    "data": "https://dataverse.harvard.edu/dataverse/usda-npgs-carrot-collection"
   },
   "10.17660/actahortic.2023.1379.20": {
-    "paperurl": "/files/publications/2023AH.pdf",
-    "code": "https://doi.org/10.6084/m9.figshare.21902193",
-    "formattedTitle": "Improving selection efficiency in <i>C. americana</i> × <i>C. avellana</i> interspecific hybrids through the development of an indel-based genetic map"
+    "titleHtml": "Improving selection efficiency in <i>C. americana</i> × <i>C. avellana</i> interspecific hybrids through the development of an indel-based genetic map",
+    "authors": ["Scott H. Brainard", "Jason A. Fischbach", "Lois C. Braun", "Julie C. Dawson"],
+    "pdf": "/files/publications/2023AH.pdf",
+    "data": "https://doi.org/10.6084/m9.figshare.21902193"
   },
   "10.1002/csc2.20865": {
-    "paperurl": "/files/publications/2023CS.pdf",
-    "code": "https://zenodo.org/record/5911852",
-    "formattedTitle": "Novel QTL associated with <i>Rhizoctonia solani</i> Kühn resistance identified in two table beet × sugar beet F<sub>2:3</sub> populations using a new table beet reference genome"
+    "titleHtml": "Novel QTL associated with <i>Rhizoctonia solani</i> Kühn resistance identified in two table beet × sugar beet F<sub>2:3</sub> populations using a new table beet reference genome",
+    "pdf": "/files/publications/2023CS.pdf",
+    "data": "https://doi.org/10.5281/zenodo.5911852"
   },
   "10.3389/fpls.2023.1257707": {
-    "paperurl": "/files/publications/2023FIPS.pdf"
+    "authors": ["Irwin L. Goldman", "Yanbing Wang", "Andrey Vega-Alfaro", "Scott H. Brainard", "Madeline W. Oravec", "Cecilia Elizabeth McGregor", "Esther van der Knaap"],
+    "pdf": "/files/publications/2023FIPS.pdf"
   },
   "10.1111/pbi.14199": {
-    "paperurl": "/files/publications/2024PBJ.pdf",
-    "code": "https://zenodo.org/deposit/7439335",
-    "github": "https://github.com/shbrainard/Camericana_pipelines",
-    "formattedTitle": "The first two chromosome‐scale genome assemblies of American hazelnut enable comparative genomic analysis of the genus <i>Corylus</i>"
+    "titleHtml": "The first two chromosome‐scale genome assemblies of American hazelnut enable comparative genomic analysis of the genus <i>Corylus</i>",
+    "pdf": "/files/publications/2024PBJ.pdf",
+    "data": "https://doi.org/10.5281/zenodo.7439335",
+    "code": "https://github.com/shbrainard/Camericana_pipelines"
   },
   "10.17660/actahortic.2024.1393.24": {
-    "paperurl": "/files/publications/2024AH.pdf",
-    "formattedTitle": "QTL mapping utilizing F<sub>2:3</sub> linkage mapping populations reveals regions of chromosomes 2 and 6 are significantly associated with root width in carrot"
+    "titleHtml": "QTL mapping utilizing F<sub>2:3</sub> linkage mapping populations reveals regions of chromosomes 2 and 6 are significantly associated with root width in carrot",
+    "authors": ["Andrey Vega-Alfaro", "Scott H. Brainard", "Irwin L. Goldman"],
+    "pdf": "/files/publications/2024AH.pdf"
   },
   "10.1093/g3journal/jkae041": {
-    "paperurl": "/files/publications/2024G3.pdf",
-    "code": "https://zenodo.org/records/10023296"
+    "authors": ["Andrey Vega-Alfaro", "Scott H. Brainard", "Irwin L. Goldman"],
+    "pdf": "/files/publications/2024G3.pdf",
+    "data": "https://doi.org/10.5281/zenodo.10023296"
   },
   "10.1002/csc2.70220": {
-    "paperurl": "/files/publications/2026CS.pdf",
-    "code": "https://doi.org/10.5061/dryad.ghx3ffc0z"
+    "pdf": "/files/publications/2026CS.pdf",
+    "data": "https://doi.org/10.5061/dryad.ghx3ffc0z"
   }
 }

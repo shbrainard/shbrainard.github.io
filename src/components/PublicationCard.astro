@@ -1,36 +1,76 @@
 ---
 interface Props {
   title: string;
-  date: Date;
+  titleHtml?: string;
+  authors: { name: string; self: boolean }[];
   venue: string;
+  year?: number;
   link?: string;
-  paperurl?: string;
+  pdf?: string;
+  pdfSizeMb?: number;
+  data?: string;
   code?: string;
-  github?: string;
-  citation: string;
 }
 
-const { title, date, venue, link, paperurl, code, github, citation } = Astro.props;
-const year = new Date(date).getUTCFullYear();
+const { title, titleHtml, authors, venue, year, link, pdf, pdfSizeMb, data, code } = Astro.props;
+
+const resources = [
+  pdf ? { href: pdf, label: pdfSizeMb ? `PDF (${pdfSizeMb} MB)` : 'PDF' } : undefined,
+  data ? { href: data, label: 'Data' } : undefined,
+  code ? { href: code, label: 'Code' } : undefined,
+].filter((resource) => resource !== undefined);
 ---
 
-<article class="border-b border-slate-100 py-5 last:border-0">
-  <h3 class="text-base font-semibold text-slate-900">
-    {link ? <a href={link} class="hover:text-blue-600 transition-colors" target="_blank" rel="noopener" set:html={title} /> : <Fragment set:html={title} />}
-  </h3>
-  <p class="mt-1 text-sm text-slate-500">
-    <span class="italic">{venue}</span> ({year})
-  </p>
-  <p class="mt-2 text-sm text-slate-700" set:html={citation} />
-  <div class="mt-2 flex flex-wrap gap-3">
-    {paperurl && (
-      <a href={paperurl} class="text-xs font-medium text-blue-600 hover:text-blue-800">PDF</a>
-    )}
-    {code && (
-      <a href={code} class="text-xs font-medium text-blue-600 hover:text-blue-800" target="_blank" rel="noopener">Data</a>
-    )}
-    {github && (
-      <a href={github} class="text-xs font-medium text-blue-600 hover:text-blue-800" target="_blank" rel="noopener">Code</a>
-    )}
-  </div>
+<article class="border-b border-slate-100 py-5 first:pt-0 last:border-0">
+  <h2 class="text-base font-semibold text-slate-900">
+    {
+      link ? (
+        <a
+          href={link}
+          class="underline decoration-slate-300 underline-offset-4 transition-colors hover:text-blue-700 hover:decoration-blue-700"
+        >
+          {titleHtml ? <Fragment set:html={titleHtml} /> : title}
+        </a>
+      ) : titleHtml ? (
+        <Fragment set:html={titleHtml} />
+      ) : (
+        title
+      )
+    }
+  </h2>
+  {
+    authors.length > 0 && (
+      <p class="mt-1 text-sm text-slate-700">
+        {authors.map((author, i) => (
+          <>
+            {author.self ? <strong class="font-semibold text-slate-900">{author.name}</strong> : author.name}
+            {i < authors.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </p>
+    )
+  }
+  {
+    (venue || year) && (
+      <p class="mt-1 text-sm text-slate-500">
+        {venue && <span class="italic">{venue}</span>}
+        {venue && year ? ' ' : ''}
+        {year ? `(${year})` : ''}
+      </p>
+    )
+  }
+  {
+    resources.length > 0 && (
+      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+        {resources.map(({ href, label }) => (
+          <li>
+            <a href={href} class="text-blue-700 underline underline-offset-2 hover:text-blue-900">
+              {label}
+              <span class="sr-only">: {title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 </article>

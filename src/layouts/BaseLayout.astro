@@ -7,22 +7,29 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
-  <Head title={title} description={description} />
-  <body class="min-h-screen bg-white text-slate-800 antialiased">
+  <Head title={title} description={description} noindex={noindex} />
+  <body class="flex min-h-screen flex-col bg-white text-slate-800 antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-blue-700 focus:shadow"
+    >
+      Skip to content
+    </a>
     <Nav />
-    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:flex lg:gap-12">
+    <div class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:flex lg:gap-12">
       <div class="mb-8 flex-shrink-0 lg:mb-0 lg:w-56">
         <AuthorSidebar />
       </div>
-      <main class="min-w-0 flex-1">
+      <main id="main" class="min-w-0 flex-1">
         <slot />
       </main>
     </div>

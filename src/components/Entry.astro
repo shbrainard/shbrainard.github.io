@@ -1,0 +1,19 @@
+---
+import Prose from './Prose.astro';
+
+// One item in a list page: a heading, an optional line beneath it, and text.
+interface Props {
+  title: string;
+  meta?: string;
+}
+
+const { title, meta } = Astro.props;
+---
+
+<article class="border-b border-slate-100 py-5 first:pt-0 last:border-0">
+  <h2 class="text-base font-semibold text-slate-900">{title}</h2>
+  {meta && <p class="mt-1 text-sm text-slate-500">{meta}</p>}
+  <Prose class="mt-2">
+    <slot />
+  </Prose>
+</article>

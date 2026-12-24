@@ -1,14 +1,12 @@
 ---
 title: "OneMap tutorial"
-type: "Graduate course"
 venue: "HORT615: Genetic Mapping"
 date: 2021-03-08
-location: "Madison, WI"
 ---
 
 A tutorial on how to use [OneMap](https://github.com/augusto-garcia/onemap) and the accompanying software [fullsibQTL](https://github.com/augusto-garcia/fullsibQTL).
 
-These R Markdown files were written to accompany lectures in the course "Genetic Mapping", taught at the University of Wisconsin-Madison in the spring of 2021.
+These tutorials were written in R Markdown to accompany lectures in the course "Genetic Mapping", taught at the University of Wisconsin-Madison in the spring of 2021.
 
 - [Part 1](/files/onemap/onemap-1.html) introduces the package, and demonstrates how to form linkage groups using a dataset from an F1 apple population.
 
@@ -16,4 +14,4 @@ These R Markdown files were written to accompany lectures in the course "Genetic
 
 - [Part 3](/files/onemap/onemap-3.html) demonstrates why multiallelic markers are more informative in determining marker order and phase using a dataset from an F1 family of clownfish.
 
-- [Part 4](/files/onemap/fullsibQTL.html) uses the F1 apple population and the genetic maps constructed using onemap to demonstrate the use of the companion QTL mapping software fullsibQTL.
+- [Part 4](/files/onemap/fullsibQTL.html) uses the F1 apple population and the genetic maps constructed using OneMap to demonstrate the use of the companion QTL mapping software fullsibQTL.

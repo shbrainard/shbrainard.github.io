@@ -1,6 +1,7 @@
 ---
+import { site } from '../data/site';
 ---
 
-<footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-400">
-  &copy; {new Date().getFullYear()} Scott Brainard
+<footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+  &copy; {`${new Date().getFullYear()} ${site.name}`}
 </footer>

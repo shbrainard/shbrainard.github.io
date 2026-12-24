@@ -1,12 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Prose from '../components/Prose.astro';
 ---
 
-<BaseLayout title="CV">
+<BaseLayout
+  title="CV"
+  description="Biographical sketches of Scott Brainard, with his positions, publications and invited talks."
+>
   <h1 class="text-2xl font-bold text-slate-900">Curriculum Vitae</h1>
-  <p class="mt-4 text-sm text-slate-700">
-    <a href="/files/brainard_biosketch.pdf" class="text-blue-600 hover:text-blue-800 font-medium">
-      Download biographical sketch here
-    </a>
-  </p>
+  <Prose class="mt-4">
+    <ul>
+      <li>
+        <a href="/files/brainard_sciencv_biosketch.pdf">Biographical sketch in the USDA format</a> (PDF), from SciENcv
+      </li>
+      <li>
+        <a href="/files/brainard_biosketch.pdf">Biographical sketch with invited talks and professional activities</a> (PDF)
+      </li>
+    </ul>
+  </Prose>
 </BaseLayout>

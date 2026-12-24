@@ -1,5 +1,6 @@
 ---
 title: "Next-generation sequencing software"
+order: 2
 ---
 
 Java applications for working with Illumina data and high-density molecular marker datasets
