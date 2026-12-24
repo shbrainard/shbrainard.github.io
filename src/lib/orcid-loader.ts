@@ -2,13 +2,15 @@ import type { Loader } from 'astro/loaders';
 import { existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import extras from '../data/publication-extras.json';
+import others from '../data/other-publications.json';
 import { site } from '../data/site';
 
 // The publication list is read from the public ORCID record when the site is
 // built. ORCID supplies each work's title, journal, date and authors.
 // publication-extras.json adds the PDF, data and code links, and replaces a
 // title or an author list where the publisher's record is formatted
-// differently from the rest of the list.
+// differently from the rest of the list. other-publications.json lists works
+// that are not in the ORCID record, such as a report with no DOI.
 
 const ORCID_API = `https://pub.orcid.org/v3.0/${site.orcid}`;
 
@@ -209,6 +211,34 @@ export function orcidLoader(): Loader {
         if (!matched.has(doi)) logger.warn(`publication-extras.json has an entry for ${doi}, which is not in the ORCID record`);
       }
 
+      // A work listed by hand is left out once ORCID has it, so it never appears twice.
+      const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+      for (const other of others) {
+        const inOrcid = entries.some(
+          (entry) => entry && (same(entry.data.title, other.title) || (entry.data.link && same(entry.data.link, other.link)))
+        );
+        if (inOrcid) {
+          logger.warn(`other-publications.json lists "${other.title}", which is now in the ORCID record`);
+          continue;
+        }
+        entries.push({
+          id: other.id,
+          data: {
+            title: other.title,
+            titleHtml: undefined,
+            authors: other.authors.map((name) => ({ name, self: ownName.test(name) })),
+            venue: other.venue,
+            year: other.year,
+            sortKey: `${other.year}-${String(other.month ?? 0).padStart(2, '0')}-00`,
+            link: other.link,
+            pdf: undefined,
+            pdfSizeMb: undefined,
+            data: undefined,
+            code: undefined,
+          },
+        });
+      }
+
       // The list is replaced only after every request has succeeded, so a work
       // removed from ORCID also leaves the site.
       store.clear();
@@ -216,7 +246,7 @@ export function orcidLoader(): Loader {
         if (!entry) continue;
         store.set({ id: entry.id, data: await parseData(entry) });
       }
-      logger.info(`Loaded ${store.keys().length} publications from ORCID`);
+      logger.info(`Loaded ${store.keys().length} publications, ${works.group.length} of them from ORCID`);
     },
   };
 }

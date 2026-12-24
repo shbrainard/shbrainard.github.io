@@ -1,0 +1,44 @@
+{
+  "positions": [
+    { "start": 2026, "end": null, "title": "Scientist I", "organization": "University of Wisconsin-Madison" },
+    { "start": 2026, "end": null, "title": "Research Professional 5 - Data Analyst", "organization": "University of Minnesota" },
+    { "start": 2018, "end": null, "title": "Tree Crop Breeder", "organization": "Savanna Institute" },
+    { "start": 2025, "end": 2026, "title": "Research Associate", "organization": "University of Wisconsin-Madison" },
+    { "start": 2023, "end": 2025, "title": "USDA-AFRI Postdoctoral Fellow", "organization": "University of Wisconsin-Madison" },
+    { "start": 2021, "end": 2023, "title": "Postdoctoral Research Associate", "organization": "University of Wisconsin-Madison" }
+  ],
+  "education": [
+    { "degree": "Ph.D.", "field": "Horticulture", "institution": "University of Wisconsin-Madison", "location": "Madison, WI", "year": 2021 },
+    { "degree": "M.Sc.", "honors": "cum laude", "field": "Plant Science", "institution": "Wageningen University", "location": "Wageningen, NL", "year": 2016 }
+  ],
+  "talks": [
+    { "date": "2025-03-28", "title": "Genomic selection models for hazelnut nut morphology", "event": "Forever Green Conference", "location": "Minneapolis, MN" },
+    { "date": "2025-03-21", "title": "Breeding hazelnuts and chestnuts for agroforestry systems in the Upper Midwest", "event": "Oakspring Garden Foundation", "location": "Upperville, VA" },
+    { "date": "2025-03-08", "title": "A Plan for Breeding Better Hazelnuts for the Upper Midwest", "event": "2025 Upper Midwest Hazelnut Development Initiative Conference", "location": "Wisconsin Dells, WI" },
+    { "date": "2023-02-10", "title": "Optimizing nut trait selection efficiency via genomic prediction methods", "event": "Forever Green Meeting", "location": "Minneapolis, MN" },
+    { "date": "2023-01-19", "title": "Increasing efficiency in nut trait selection using genomic information", "event": "UW-Madison Emerging Crops Lunch and Learn Series", "location": "Madison, WI" },
+    { "date": "2023-01-14", "title": "Piloting the PacBio Revio sequencer to perform de novo genome assembly in the allohexaploid Diospyros virginiana", "event": "PAG 30", "location": "San Diego, CA" },
+    { "date": "2022-09-06", "title": "Improving the efficiency of selecting for nut traits using genomic data", "event": "10th International Hazelnut Congress", "location": "Corvallis, OR" },
+    { "date": "2022-05-16", "title": "Development of improved inter-specific hazelnut varieties for the Upper Midwestern United States", "event": "6th European Agroforestry Conference", "location": "Nuoro, Sardinia" },
+    { "date": "2022-03-05", "title": "Improving the efficiency of selecting for nut traits using genomic data", "event": "Upper Midwest Hazelnut Development Initiative - Annual Conference", "location": "La Crosse, WI" },
+    { "date": "2022-01-08", "title": "The genetic control of market class in carrot", "note": "(Daucus carota subsp. sativus)", "event": "Plant Animal Genome Conference XXIX", "location": "Virtual conference" },
+    { "date": "2022-01-08", "title": "First chromosome-scale genome assemblies for Corylus americana", "event": "Plant Animal Genome Conference XXIX", "location": "Virtual conference" },
+    { "date": "2021-07-01", "title": "Improving the efficiency of hazelnut breeding using genomic data", "event": "North American Agroforestry Conference", "location": "Virtual conference" },
+    { "date": "2021-03-05", "title": "Improving the efficiency of hazelnut breeding using genetic information", "event": "Upper Midwest Hazelnut Development Initiative - Annual Conference", "location": "Virtual conference" },
+    { "date": "2019-07-28", "title": "Launching the Midwest Hazelnut Industry", "event": "Northern Nut Growers Association - Annual Meeting", "location": "Iowa City, IA" },
+    { "date": "2019-03-09", "title": "Prospects and Bottlenecks in the Midwestern Hazelnut Industry", "event": "Upper Midwest Hazelnut Development Initiative - Annual Conference", "location": "Eau Claire, WI" },
+    { "date": "2018-08-27", "title": "Using digital image-based phenotyping to investigate the genetic bases of root shape and market class in carrot", "event": "Vegetable Breeding Institute", "location": "Ithaca, NY" },
+    { "date": "2018-08-23", "title": "Using digital image-based phenotyping to investigate the genetic bases of root shape and market class in carrot", "event": "39th International Carrot Conference", "location": "Madison, WI" },
+    { "date": "2018-02-18", "title": "Development of improved carrot germplasm for organic production systems through an understanding of market class genetics", "event": "Organic Seed Growers Conference", "location": "Corvallis, OR" }
+  ],
+  "memberships": [
+    { "organization": "National Association of Plant Breeders", "start": 2021 },
+    { "organization": "International Society for Horticultural Science", "start": 2022 }
+  ],
+  "activities": [
+    "Reviewer for *Frontiers in Ecology and Evolution*, *Plant Breeding Reviews*, *Plant Methods*, *Frontiers in Genetics*, *Acta Horticulturae*, *Plant Genetic Resources*",
+    "Lecturer in graduate-level courses for students in the Plant Breeding and Plant Genetics Program at the University of Wisconsin-Madison",
+    "Mentoring of graduate students in Horticulture (6) and Chemistry (1) PhD programs",
+    "Co-Chair of ‘Scaling Agroforestry–Nurseries and Germplasm Development’ Working Group"
+  ]
+}
