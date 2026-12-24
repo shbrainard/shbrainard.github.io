@@ -9,7 +9,7 @@ const person = {
   name: site.name,
   url: new URL('/', Astro.site).href,
   description: site.tagline,
-  affiliation: { '@type': 'CollegeOrUniversity', name: site.affiliation },
+  affiliation: site.affiliations.map(({ name, type }) => ({ '@type': type, name })),
   sameAs: [`https://orcid.org/${site.orcid}`],
 };
 ---

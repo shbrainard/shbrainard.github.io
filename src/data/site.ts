@@ -2,7 +2,11 @@
 export const site = {
   name: 'Scott Brainard',
   tagline: 'Tree crop genetics',
-  affiliation: 'University of Wisconsin-Madison',
+  // Two positions of equal standing, each on its own line of the profile.
+  affiliations: [
+    { name: 'University of Wisconsin-Madison', type: 'CollegeOrUniversity' },
+    { name: 'Savanna Institute', type: 'NGO' },
+  ],
   email: 'shbrainard@wisc.edu',
   orcid: '0000-0001-7678-3716',
 };

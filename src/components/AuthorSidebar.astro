@@ -21,7 +21,7 @@ const iconLink = 'inline-block rounded p-2 text-slate-500 transition-colors hove
   <div class="lg:mt-4">
     <p class="text-lg font-bold text-slate-900 lg:text-xl">{site.name}</p>
     <p class="mt-0.5 text-sm text-slate-600 lg:mt-1">{site.tagline}</p>
-    <p class="text-sm text-slate-500 lg:mt-0.5">{site.affiliation}</p>
+    {site.affiliations.map(({ name }) => <p class="text-sm text-slate-500 lg:mt-0.5">{name}</p>)}
     <ul class="-ml-2 mt-1 flex lg:mt-2">
       <li>
         <a href={`mailto:${site.email}`} class={iconLink} aria-label={`Email ${site.name}`} title="Email">
