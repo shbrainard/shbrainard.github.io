@@ -7,7 +7,9 @@ export const site = {
     { name: 'University of Wisconsin-Madison', type: 'CollegeOrUniversity' },
     { name: 'Savanna Institute', type: 'NGO' },
   ],
-  email: 'shbrainard@wisc.edu',
+  // The email address as two halves, each written backwards (domain, then name), so that programs
+  // that collect addresses find it neither here nor in the pages. The profile assembles it in the browser.
+  mail: 'ude.csiw|draniarbhs',
   orcid: '0000-0001-7678-3716',
 };
 

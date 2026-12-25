@@ -1,5 +1,5 @@
 # Demonstration of using bcftools to filter VCF files 
-# Author: Scott Brainard <shbrainard@wisc.edu>
+# Author: Scott Brainard
 # Version of bcftools: 1.11-1-g87d355e (using htslib 1.11-9-g2264113)
 # Course: HORT-615
 
