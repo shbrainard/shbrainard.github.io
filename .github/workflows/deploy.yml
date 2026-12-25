@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+  # Every Monday at 10:17 UTC, so a paper added to ORCID appears within a week.
+  # GitHub turns a schedule off after 60 days without a commit; the Actions tab turns it back on.
+  schedule:
+    - cron: '17 10 * * 1'
   workflow_dispatch:
 
 # Each job is given only the permissions it uses.
