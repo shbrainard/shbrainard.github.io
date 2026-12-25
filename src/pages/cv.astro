@@ -1,87 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Prose from '../components/Prose.astro';
-import { activities, education, emphasized, longDate, memberships, positions, recentTalks, years } from '../lib/cv';
-
-const talks = recentTalks(new Date());
-const heading = 'mt-8 text-xl font-semibold text-slate-900';
 ---
 
-<BaseLayout
-  title="CV"
-  description="Curriculum vitae of Scott Brainard: positions, education, invited talks and professional activities."
->
+<BaseLayout title="CV" description="Biographical sketches of Scott Brainard in the NSF and USDA formats.">
   <h1 class="text-2xl font-bold text-slate-900">Curriculum Vitae</h1>
   <Prose class="mt-4">
-    <p>
-      Also available as a PDF: a <a href="/files/brainard_biosketch.pdf">biographical sketch</a> with my publications,
-      and the <a href="/files/brainard_sciencv_biosketch.pdf">USDA biographical sketch</a> from SciENcv.
-    </p>
-  </Prose>
-
-  <h2 class={heading}>Positions</h2>
-  <Prose class="mt-2">
     <ul>
-      {
-        positions.map(({ start, end, title, organization }) => (
-          <li>
-            {`${title}, ${organization}`}
-            <span class="text-slate-500">{` (${years(start, end)})`}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </Prose>
-
-  <h2 class={heading}>Education</h2>
-  <Prose class="mt-2">
-    <ul>
-      {
-        education.map(({ degree, honors, field, institution, year }) => (
-          <li>
-            {`${degree} in ${field}`}
-            {honors && <em>{` ${honors}`}</em>}
-            {`, ${institution}`}
-            <span class="text-slate-500">{` (${year})`}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </Prose>
-
-  <h2 class={heading}>Invited talks (last five years)</h2>
-  <Prose class="mt-2">
-    <ol>
-      {
-        talks.map(({ title, note, event, location, date }) => (
-          <li>
-            <em>{title}</em>
-            {note ? ` ${note}.` : '.'}
-            {` ${event}. ${location}. ${longDate(date)}.`}
-          </li>
-        ))
-      }
-    </ol>
-  </Prose>
-
-  <h2 class={heading}>Professional organizations</h2>
-  <Prose class="mt-2">
-    <ul>
-      {
-        memberships.map(({ organization, start }) => (
-          <li>
-            {organization}
-            <span class="text-slate-500">{` (${years(start, null)})`}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </Prose>
-
-  <h2 class={heading}>Professional activities</h2>
-  <Prose class="mt-2">
-    <ul>
-      {activities.map((activity) => <li>{emphasized(activity).map(({ text, italic }) => (italic ? <em>{text}</em> : text))}</li>)}
+      <li><a href="/files/brainard_biosketch.pdf">Biographical sketch (NSF format)</a>, PDF</li>
+      <li><a href="/files/brainard_sciencv_biosketch.pdf">Biographical sketch (USDA format, from SciENcv)</a>, PDF</li>
     </ul>
   </Prose>
 </BaseLayout>
