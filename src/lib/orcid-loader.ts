@@ -211,14 +211,19 @@ export function orcidLoader(): Loader {
         if (!matched.has(doi)) logger.warn(`publication-extras.json has an entry for ${doi}, which is not in the ORCID record`);
       }
 
-      // A work listed by hand is left out once ORCID has it, so it never appears twice.
+      // A work listed by hand appears once. When ORCID has it too, the ORCID entry is shown with the
+      // authors and venue written here, because a work imported into ORCID from BibTeX has neither.
       const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
       for (const other of others) {
-        const inOrcid = entries.some(
+        const authors = other.authors.map((name) => ({ name, self: ownName.test(name) }));
+        const match = entries.find(
           (entry) => entry && (same(entry.data.title, other.title) || (entry.data.link && same(entry.data.link, other.link)))
         );
-        if (inOrcid) {
-          logger.warn(`other-publications.json lists "${other.title}", which is now in the ORCID record`);
+        if (match) {
+          match.data.authors = authors;
+          match.data.venue = other.venue;
+          match.data.link ??= other.link;
+          logger.info(`"${other.title}" is in ORCID and in other-publications.json; shown once`);
           continue;
         }
         entries.push({
@@ -226,7 +231,7 @@ export function orcidLoader(): Loader {
           data: {
             title: other.title,
             titleHtml: undefined,
-            authors: other.authors.map((name) => ({ name, self: ownName.test(name) })),
+            authors,
             venue: other.venue,
             year: other.year,
             sortKey: `${other.year}-${String(other.month ?? 0).padStart(2, '0')}-00`,
