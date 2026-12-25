@@ -3,12 +3,12 @@ import { Image } from 'astro:assets';
 import profile from '../assets/profile.png';
 import { site } from '../data/site';
 
-const iconLink = 'inline-block rounded p-2 text-slate-500 transition-colors hover:text-blue-700';
+const iconLink = 'block rounded p-2 text-slate-500 transition-colors hover:text-blue-700';
 ---
 
-<aside aria-label="Profile">
-  {/* On a phone the photo is centered beside the lines of text; the icon links go on their own row beneath. */}
-  <div class="flex items-center gap-4 lg:block">
+{/* On a phone the photo is centered on everything beside it, from the top of the name to the bottom of the icons.
+    The icon links are block boxes so that the column has about as much empty space under the icons as above the name. */}
+<aside aria-label="Profile" class="flex items-center gap-4 lg:block">
   <Image
     src={profile}
     alt={site.name}
@@ -24,9 +24,7 @@ const iconLink = 'inline-block rounded p-2 text-slate-500 transition-colors hove
     <p class="text-lg font-bold text-slate-900 lg:text-xl">{site.name}</p>
     <p class="mt-0.5 text-sm text-slate-600 lg:mt-1">{site.tagline}</p>
     {site.affiliations.map(({ name }) => <p class="text-sm text-slate-500 lg:mt-0.5">{name}</p>)}
-    </div>
-  </div>
-  <ul class="ml-22 mt-1 flex lg:-ml-2 lg:mt-2">
+    <ul class="-ml-2 mt-1 flex lg:mt-2">
       <li>
         <a role="link" data-mail={site.mail} class={iconLink} aria-label={`Email ${site.name}`} title="Email">
           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
@@ -44,7 +42,8 @@ const iconLink = 'inline-block rounded p-2 text-slate-500 transition-colors hove
           </svg>
         </a>
       </li>
-  </ul>
+    </ul>
+  </div>
 </aside>
 
 <script>
