@@ -1,7 +1,16 @@
 ---
 import { site } from '../data/site';
+
+// A build in the last two weeks of December already shows the coming year.
+const year = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).getUTCFullYear();
 ---
 
 <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
-  &copy; {`${new Date().getFullYear()} ${site.name}`}
+  &copy; <span id="footer-year">{year}</span>{` ${site.name}`}
 </footer>
+
+<script>
+  // The site is rebuilt only when it changes, so a visitor in a later year is shown that year.
+  const year = document.getElementById('footer-year');
+  if (year) year.textContent = String(Math.max(Number(year.textContent), new Date().getFullYear()));
+</script>
