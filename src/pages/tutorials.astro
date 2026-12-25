@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Entry from '../components/Entry.astro';
 
-const entries = (await getCollection('teaching')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const entries = (await getCollection('tutorials')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 const rendered = await Promise.all(
   entries.map(async (entry) => {
@@ -16,10 +16,10 @@ const rendered = await Promise.all(
 ---
 
 <BaseLayout
-  title="Teaching"
+  title="Tutorials"
   description="Tutorials on bcftools and OneMap that Scott Brainard wrote for the graduate course Genetic Mapping at the University of Wisconsin-Madison."
 >
-  <h1 class="text-2xl font-bold text-slate-900">Teaching</h1>
+  <h1 class="text-2xl font-bold text-slate-900">Tutorials</h1>
   <div class="mt-6">
     {
       rendered.map(({ entry, Content, meta }) => (

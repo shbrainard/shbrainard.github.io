@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://scottbrainard.net',
   trailingSlash: 'always',
+  // The tutorials page was at /teaching/ until December 2026.
+  redirects: {
+    '/teaching/': '/tutorials/',
+  },
   // Links marked with data-astro-prefetch are fetched before they are clicked.
   prefetch: true,
   security: {

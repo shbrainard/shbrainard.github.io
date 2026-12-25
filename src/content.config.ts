@@ -20,8 +20,8 @@ const publications = defineCollection({
   }),
 });
 
-const teaching = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/teaching' }),
+const tutorials = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/tutorials' }),
   schema: z.object({
     title: z.string(),
     venue: z.string().optional(),
@@ -38,4 +38,4 @@ const software = defineCollection({
   }),
 });
 
-export const collections = { publications, teaching, software };
+export const collections = { publications, tutorials, software };
